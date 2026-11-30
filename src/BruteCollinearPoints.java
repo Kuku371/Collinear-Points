@@ -37,25 +37,43 @@ public class BruteCollinearPoints {
      *
      * @param  points the array of points
      * @throws IllegalArgumentException if points is null, contains null,
-     *         or contains a repeated point
+     *
+     *      or contains a repeated point
      */
+    int i = 0;
+    LineSegment[] works;
     public BruteCollinearPoints(Point[] points) {
-        // TODO
+        int size = points.length;
+        works = new LineSegment[size];
+        for (int a=0; a<size; a++){
+            for (int b=a+1; b<size; b++){
+                for (int c=b+1; c<size; c++){
+                    for (int d=c+1; d<size; d++){
+                        if (points[a].slopeTo(points[b])==points[b].slopeTo(points[c]) && points[b].slopeTo(points[c])==points[c].slopeTo(points[d])){
+                            works[i] = new LineSegment(points[a],points[d]);
+                            i++;
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /**
      * Returns the number of line segments.
      */
     public int numberOfSegments() {
-        // TODO: replace this line with your code
-        return 0;
+        return i;
     }
 
     /**
      * Returns the line segments, each one exactly once.
      */
     public LineSegment[] segments() {
-        // TODO: replace this line with your code
-        return new LineSegment[0];
+        LineSegment[] seg = new LineSegment[i];
+        for (int j=0; j<i; j++){
+            seg[j] = works[j];
+        }
+        return seg;
     }
 }
