@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 /******************************************************************************
  *  BruteCollinearPoints.java                         *** STUDENT FILE ***
  *
@@ -43,14 +45,31 @@ public class BruteCollinearPoints {
     int i = 0;
     LineSegment[] works;
     public BruteCollinearPoints(Point[] points) {
+        if (points==null) throw new IllegalArgumentException();
         int size = points.length;
         works = new LineSegment[size];
+        for (int a=0; a<size; a++){
+            if (points[a]==null){
+                throw new IllegalArgumentException();
+            }
+        }
+        Point[] npoints = new Point[size];
+        for (int a=0; a<size; a++){
+            npoints[a] = points[a];
+        }
+
+        Arrays.sort(npoints);
+        for (int a=0; a<size-1; a++){
+            if (npoints[a].compareTo(npoints[a+1])==0){
+                throw new IllegalArgumentException();
+            }
+        }
         for (int a=0; a<size; a++){
             for (int b=a+1; b<size; b++){
                 for (int c=b+1; c<size; c++){
                     for (int d=c+1; d<size; d++){
-                        if (points[a].slopeTo(points[b])==points[b].slopeTo(points[c]) && points[b].slopeTo(points[c])==points[c].slopeTo(points[d])){
-                            works[i] = new LineSegment(points[a],points[d]);
+                        if (npoints[a].slopeTo(npoints[b])==npoints[b].slopeTo(npoints[c]) && npoints[b].slopeTo(npoints[c])==npoints[c].slopeTo(npoints[d])){
+                            works[i] = new LineSegment(npoints[a],npoints[d]);
                             i++;
                         }
                     }

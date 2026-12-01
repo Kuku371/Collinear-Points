@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 /******************************************************************************
  *  FastCollinearPoints.java                          *** STUDENT FILE ***
  *
@@ -52,23 +54,64 @@ public class FastCollinearPoints {
      * @throws IllegalArgumentException if points is null, contains null,
      *         or contains a repeated point
      */
+    int ct=0;
+    LineSegment[] works;
     public FastCollinearPoints(Point[] points) {
-        // TODO
+        if (points==null) throw new IllegalArgumentException();
+        int size = points.length;
+        works = new LineSegment[100*size];
+        for (int a=0; a<size; a++){
+            if (points[a]==null){
+                throw new IllegalArgumentException();
+            }
+        }
+
+        for (int a=0; a<size; a++){
+            Point[] newpoints = new Point[size];
+            for (int i=0; i<size; i++){
+                newpoints[i]=points[i];
+            }
+            Arrays.sort(newpoints, points[a].slopeOrder());
+            Point p = points[a];
+            int i=1;
+            while (i<size-1 && p.compareTo(newpoints[i])>0){
+                int ctr=i;
+                while (ctr < size){
+                    if (p.slopeTo(newpoints[ctr])==p.slopeTo(newpoints[i])){
+                        ctr++;
+                    }
+                    else break;
+                }
+
+                if (ctr-i>=2){
+                    for (int j=i; j<=ctr; j++){
+                        works[ct] = new LineSegment(p, newpoints[ctr]);
+                        ct++;
+                    }
+                }
+
+                i=ctr+1;
+                }
+
+
+            }
     }
 
     /**
      * Returns the number of line segments.
      */
     public int numberOfSegments() {
-        // TODO: replace this line with your code
-        return 0;
+        return ct;
     }
 
     /**
      * Returns the line segments, each one exactly once.
      */
     public LineSegment[] segments() {
-        // TODO: replace this line with your code
-        return new LineSegment[0];
+        LineSegment[] seg = new LineSegment[ct];
+        for (int j=0; j<ct; j++){
+            seg[j] = works[j];
+        }
+        return seg;
     }
 }
