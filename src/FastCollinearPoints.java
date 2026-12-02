@@ -65,16 +65,27 @@ public class FastCollinearPoints {
                 throw new IllegalArgumentException();
             }
         }
+        Point[] npoints = new Point[size];
+        for (int a=0; a<size; a++){
+            npoints[a] = points[a];
+        }
+
+        Arrays.sort(npoints);
+        for (int a=0; a<size-1; a++){
+            if (npoints[a].compareTo(npoints[a+1])==0){
+                throw new IllegalArgumentException();
+            }
+        }
 
         for (int a=0; a<size; a++){
             Point[] newpoints = new Point[size];
             for (int i=0; i<size; i++){
-                newpoints[i]=points[i];
+                newpoints[i]=npoints[i];
             }
             Arrays.sort(newpoints, points[a].slopeOrder());
             Point p = points[a];
             int i=1;
-            while (i<size-1 && p.compareTo(newpoints[i])>0){
+            while (i<size-1){
                 int ctr=i;
                 while (ctr < size){
                     if (p.slopeTo(newpoints[ctr])==p.slopeTo(newpoints[i])){
@@ -82,12 +93,11 @@ public class FastCollinearPoints {
                     }
                     else break;
                 }
+                ctr--;
 
-                if (ctr-i>=2){
-                    for (int j=i; j<=ctr; j++){
-                        works[ct] = new LineSegment(p, newpoints[ctr]);
-                        ct++;
-                    }
+                if (ctr-i>=2 && p.compareTo(newpoints[i])<0){
+                    works[ct] = new LineSegment(p, newpoints[ctr]);
+                    ct++;
                 }
 
                 i=ctr+1;
